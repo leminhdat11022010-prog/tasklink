@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>TaskLink — Quản lý chiến dịch liên kết</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">T</span><span>TaskLink<small>LINK CAMPAIGN MANAGER</small></span></a>
+    <div class="top-actions"><span id="connection" class="status">Chưa cấu hình</span><button id="authBtn" class="btn btn-light">Đăng nhập quản trị</button></div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div><p class="eyebrow">NỀN TẢNG QUẢN LÝ LIÊN KẾT</p><h1>Quản lý chiến dịch.<br><em>Kết nối cộng đồng.</em></h1><p class="muted hero-copy">Tạo trang nhiệm vụ minh bạch, sắp xếp liên kết và theo dõi lượt truy cập — tất cả trong một bảng điều khiển.</p></div>
+      <div class="hero-art"><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="hero-card"><span class="dot"></span><b>TaskLink</b><div class="bars"><i></i><i></i><i></i></div><small>YOUR LINKS, ORGANIZED</small></div></div>
+    </section>
+    <section class="notice"><b>Lưu ý:</b> TaskLink là công cụ giới thiệu liên kết tự nguyện. Không dùng để mua bán lượt theo dõi/đăng ký, ép tương tác hoặc yêu cầu click quảng cáo. Nền tảng không tự xác minh người dùng đã Subscribe/Follow.</section>
+    <section class="toolbar"><div><p class="eyebrow">THƯ VIỆN CÔNG KHAI</p><h2>Chiến dịch đang hoạt động</h2></div><div class="filters"><input id="search" type="search" placeholder="Tìm chiến dịch…"><select id="filter"><option value="all">Tất cả</option><option value="youtube">YouTube</option><option value="telegram">Telegram</option><option value="tiktok">TikTok</option><option value="other">Khác</option></select></div></section>
+    <section id="campaigns" class="campaign-grid"><div class="empty">Đang tải chiến dịch…</div></section>
+    <section id="admin" class="admin hidden">
+      <div class="admin-head"><div><p class="eyebrow">WORKSPACE</p><h2>Bảng điều khiển quản trị</h2><p class="muted" id="userEmail"></p></div><button id="logoutBtn" class="btn btn-outline">Đăng xuất</button></div>
+      <div class="stats"><div class="stat"><small>CHIẾN DỊCH</small><strong id="statCampaigns">0</strong></div><div class="stat"><small>LƯỢT MỞ LIÊN KẾT</small><strong id="statClicks">0</strong></div><div class="stat"><small>TRẠNG THÁI</small><strong class="green">Đang đồng bộ</strong></div></div>
+      <div class="panel"><h3>Tạo chiến dịch mới</h3>
+        <form id="campaignForm" class="form-grid">
+          <label class="wide">Tên chiến dịch<input name="title" maxlength="80" required placeholder="Ví dụ: Kênh hướng dẫn học tập"></label>
+          <label>Nền tảng<select name="platform"><option value="youtube">YouTube</option><option value="telegram">Telegram</option><option value="tiktok">TikTok</option><option value="other">Khác</option></select></label>
+          <label>Đường dẫn chính<input name="target_url" type="url" required placeholder="https://…"></label>
+          <label class="wide">Mô tả<textarea name="description" rows="3" maxlength="300" placeholder="Giới thiệu ngắn gọn về nội dung…"></textarea></label>
+          <label class="wide check"><input type="checkbox" name="consent" required> Tôi xác nhận đây là liên kết hợp pháp, minh bạch và không yêu cầu tương tác giả tạo hoặc click quảng cáo.</label>
+          <div class="wide"><button class="btn btn-primary" type="submit">＋ Tạo chiến dịch</button></div>
+        </form>
+      </div>
+      <div class="panel"><div class="panel-title"><h3>Chiến dịch của tôi</h3><span class="muted">Bạn có thể ẩn hoặc xóa chiến dịch.</span></div><div id="myCampaigns" class="table-wrap"></div></div>
+    </section>
+    <footer><span>© 2026 TaskLink</span><span>Minh bạch · Tự nguyện · An toàn</span></footer>
+  </main>
+  <dialog id="authDialog"><form id="authForm" method="dialog" class="auth-box"><button type="button" class="x" id="closeAuth">×</button><p class="eyebrow">ADMIN ACCESS</p><h2>Đăng nhập quản trị</h2><p class="muted">Tài khoản được tạo trong Supabase Authentication.</p><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Mật khẩu<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><button class="btn btn-primary full" type="submit">Đăng nhập</button><p id="authMessage" class="form-message"></p></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
